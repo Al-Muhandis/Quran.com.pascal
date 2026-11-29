@@ -70,8 +70,6 @@ type
     property juz_number: Integer read Fjuz_number write Fjuz_number;
     property hizb_number: Integer read Fhizb_number write Fhizb_number;
     property rub_number: Integer read Frub_number write Frub_number;
-    //property sajdah: Integer read Fsajdah write Fsajdah;
-    //property sajdah_number: Integer read Fsajdah_number write Fsajdah_number;
     property page_number: Integer read Fpage_number write Fpage_number;
   end;
 
@@ -160,7 +158,7 @@ type
 
   generic TDeStreamResponse<TResponse>=class
   private
-    procedure DeStreamerRestoreProperty(Sender: TObject; {%H-}AObject: TObject;
+    procedure DeStreamerRestoreProperty({%H-}{%H-}Sender: TObject; {%H-}AObject: TObject;
       {%H-}Info: PPropInfo; AValue: TJSONData; var Handled: Boolean);
   public
     class function DeStreamResponse(const aURL: String; var aStringResponse: String): TResponse;
@@ -177,7 +175,7 @@ type
     FQuranComChaptersResponse: TQuranComChaptersResponse;
     FResponse: String;
   public
-    procedure DeStreamerRestoreProperty(Sender: TObject; {%H-}AObject: TObject;
+    procedure DeStreamerRestoreProperty({%H-}Sender: TObject; {%H-}AObject: TObject;
       {%H-}Info: PPropInfo; AValue: TJSONData; var Handled: Boolean);
     destructor Destroy; override;
     function ListChapters(const aLanguage: String = ''): TQuranComChaptersResponse;
