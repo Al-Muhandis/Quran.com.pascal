@@ -3,7 +3,8 @@ program qurancomapi_gui;
 {$mode objfpc}{$H+}
 
 uses
-  Interfaces, Forms, GuiTestRunner, testqurancomapi, qurancomapi;
+  Interfaces, Forms, GuiTestRunner, testqurancomapi, testqurancomapi_models,
+  qurancomapi.client;
 
 {$R *.res}
 

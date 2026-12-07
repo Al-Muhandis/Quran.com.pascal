@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="qurancomapi"/>
+    <Author Value="Renat Suleymanov"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="Quran.com API v4 client for Free Pascal / Lazarus: chapters, verses in every script, words, translations, tafsirs, audio, search, juzs, mushafs, full-Quran dumps."/>
+    <License Value="MIT"/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="qurancomapi.json.pas"/>
+        <UnitName Value="qurancomapi.json"/>
+      </Item>
+      <Item>
+        <Filename Value="qurancomapi.types.pas"/>
+        <UnitName Value="qurancomapi.types"/>
+      </Item>
+      <Item>
+        <Filename Value="qurancomapi.client.pas"/>
+        <UnitName Value="qurancomapi.client"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="FCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>
