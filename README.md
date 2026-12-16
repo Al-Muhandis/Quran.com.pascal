@@ -135,6 +135,40 @@ captured API fixtures; `testqurancomapi` runs against the live API and is
 ignored automatically when no OpenSSL runtime is loadable. The suite is
 heaptrc-clean (zero unfreed blocks with the Debug project settings).
 
+## Tools
+
+### `quran_sync`: check and migrate a Quran table
+
+`src/tools/quran_sync.lpi` compares an Arabic Quran table with the
+verified API text and writes the SQL to replace it. The table is fed to it
+as a `mysql --batch` export of `arab` (`SuraNumber`, `AyatNumber`, `QText`)
+in TSV; the reference is the Imlaei dump `quran/verses/imlaei` taken as is
+— like the table, it keeps the basmala out of the first verse of a surah.
+
+```
+quran_sync --in arab.tsv --check --report before.md --report-json before.json
+quran_sync --in arab.tsv --sql arab.sql
+```
+
+* `--check` compares all 6236 verses character by character and prints a
+  summary; `--report` / `--report-json` list every differing verse with
+  its changed words and category, the first failing test winning: `letter`
+  (another, missing or extra letter) > `hamza/madda` (hamza and madda
+  notation only) > `diacritics` (vowel marks) > `ligature/combining`
+  (superscript alef, waqf signs, mark order, word spacing) > `bismillah`
+  (the basmala prefix only). The verses containing the basmala are listed
+  separately.
+* `--sql` writes `SET NAMES utf8mb4`, `TRUNCATE TABLE` and multi-row
+  `INSERT`s of 100 verses; `id` is left to AUTO_INCREMENT. Nothing is
+  written unless the dump holds the whole Quran.
+* `--bismillah inline` makes the reference keep the basmala inside the
+  first verse of every surah but 1 and 9 (off by default).
+* Exit codes: 0 success (differences are no error), 1 file / API / data
+  error, 2 command line error.
+
+Build modes: Release and Debug. Needs the same OpenSSL runtime as the
+demo.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
