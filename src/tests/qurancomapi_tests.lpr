@@ -10,6 +10,9 @@ program qurancomapi_tests;
 uses
   {$IFDEF UNIX}
   cthreads,
+  { Full widestring manager: without it the FPC stub turns every char above
+    Latin-1 into "?" during the UTF8Decode round-trip inside fcl-json. }
+  cwstring,
   {$ENDIF}
   Classes, SysUtils, consoletestrunner,
   testqurancomapi, testqurancomapi_models;
