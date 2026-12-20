@@ -1,0 +1,4 @@
+## Работа с кодом (Lazarus MCP)
+- Pascal-код и формы .lfm читать и править только через инструменты mcp__lazarus-ide__*, а не через Read/Edit/Grep: код — code_* (outline, find_declaration, find_references, rename_identifier, edit_statement, replace_procedure_body, format); формы — form_* (list_components, set_properties, create_event_handler, коллекции, меню); сборка/запуск/ошибки компилятора — project_*; отладка — debug_*; пакеты — package_*; буферы редактора IDE — editor_*. Прочие файлы (README, конфиги, данные) — обычными инструментами.
+- Напрямую (Edit/Write) .pas/.lfm не трогать и правки кода не делегировать субагентам: правки через MCP идут через редактор IDE и синхронизированы с дизайнером форм, прямая правка на диске приводит к конфликтам «файл изменён на диске» и потере изменений.
+- Если инструменты mcp__lazarus-ide__* в сессии не появились, сообщить владельцу: сервер должен подключаться автоматически из .zcode/config.json проекта.
